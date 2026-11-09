@@ -2,7 +2,7 @@
   {
     "id": "kokholm-2026-vad",
     "type": "article",
-    "title": "Perceived Turn Latency in Server-VAD Conversational Systems: Characterising the False-Positive–Latency Trade-off in Silence-Duration Tuning",
+    "title": "Endpointing Latency versus Interruptive False Positives in Server-Side VAD: A Response-Surface Characterisation of a Production Speech-to-Speech API",
     "author": [
       {
         "family": "Kokholm",
@@ -16,7 +16,9 @@
         ]
       ]
     },
-    "publisher": "Natural Language Processing Journal",
+    "container-title": "International Journal of Speech Technology",
+    "publisher": "Springer Nature",
+    "status": "submitted",
     "tracks": [
       "conversational-ai",
       "clinical-simulation"

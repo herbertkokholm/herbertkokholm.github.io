@@ -5,7 +5,10 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
   "account_id": "025b14a9c0adf3d21c2923480772b238",
-  // herbertkokholm.dk's DNS is at one.com, not Cloudflare, so the worker answers on workers.dev.
+  // herbertkokholm.dk's DNS is at one.com, not Cloudflare: status-api.herbertkokholm.dk is a CNAME there to
+  // status-origin.moorsign.com and a custom hostname (Cloudflare for SaaS) on the moorsign.com zone.
+  // Its route (status-api.herbertkokholm.dk/* on moorsign.com) is set in the dashboard, not here: the API token
+  // has no rights on that zone's routes. workers.dev stays on as a fallback.
   "workers_dev": true,
   "preview_urls": false,
   "triggers": { "crons": ["*/5 * * * *"] },

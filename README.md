@@ -73,8 +73,12 @@ moorsign.com and nordicemergency.dk), on a cron trigger every 5 minutes. A probe
 within 10 s, and a failed probe is retried once. A service is ok when all its probes pass, down when
 none does, and degraded otherwise or when slower than 5 s. A worse state is shown only when two checks in
 a row agree; a recovery shows at once. The result is kept in the Worker's KV namespace and served at
-`https://hk-status.nordicemergency.workers.dev/status.json`. herbertkokholm.dk's DNS is at one.com, not
-Cloudflare, so the worker can't have a custom domain under it yet. `assets/js/status.js` fetches the
+`https://status-api.herbertkokholm.dk/status.json`. herbertkokholm.dk's DNS is at one.com, not
+Cloudflare: `status-api` is a CNAME there to `status-origin.moorsign.com` (a proxied `AAAA 100::` record),
+and a custom hostname (Cloudflare for SaaS, HTTP validation) on the moorsign.com zone, with the Worker
+route `status-api.herbertkokholm.dk/*` on that zone set in the dashboard. The route isn't in
+`wrangler.jsonc`, since the API token has no rights on moorsign.com's routes. workers.dev
+(`hk-status.nordicemergency.workers.dev`) stays on as a fallback. `assets/js/status.js` fetches the
 data and refreshes every minute. If the data is more than 30 minutes old, the page says so instead
 of showing green.
 

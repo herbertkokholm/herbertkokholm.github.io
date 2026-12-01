@@ -1,5 +1,5 @@
 {
-  "data_url": "https://hk-status.nordicemergency.workers.dev/status.json",
+  "data_url": "https://status-api.herbertkokholm.dk/status.json",
   "interval_minutes": 5,
   "services": [
     { "id": "moorsign", "name": "moorsign", "description": "Electronic signatures", "url": "https://moorsign.com/", "probes": ["https://moorsign.com/health", "https://moorsign.com/"] },

@@ -6,7 +6,7 @@
       "en"
     ],
     "title": "Thomas Herbert Kokholm",
-    "description": "Engineer and technology executive working on VR- and AI-based training platforms for healthcare and welfare education. Business & Innovation Director at CoFlow Visuals, Horsens, Denmark.",
+    "description": "Engineer and technology executive building VR- and AI-based training platforms for emergency response, healthcare and welfare education. CEO and co-founder of Nordic Emergency Solutions, Horsens, Denmark.",
     "canonical": "https://herbertkokholm.dk/",
     "ogImage": "assets/images/og.png"
   },
@@ -120,7 +120,7 @@
   "about": {
     "paragraphs": [
       "I am an electrical engineer who spent twentyfive years leading technical organisations, and who came back to building. Along the way I have run units of up to ninety people, held executive roles across software, industrial technology and recruitment, and driven change programmes in both private companies and public institutions.",
-      "Today I lead product strategy, research collaboration and educational development at CoFlow Visuals, where we build VR- and AI-based training platforms for healthcare and welfare education. The work is done together with university colleges, university hospitals and research institutions, and I am responsible for the full technical architecture as well as the commercial side.",
+      "Today I lead Nordic Emergency Solutions, which I co-founded: training platforms in VR and with AI for disaster and emergency response, first aid and CPR, and difficult conversations. I am responsible for the full technical architecture as well as the commercial side. Alongside it I remain Director, Business & Innovation at CoFlow Visuals, where we build VR- and AI-based training platforms for healthcare and welfare education together with university colleges, university hospitals and research institutions.",
       "The thread through all of it is the same question: what does it take for a simulated encounter to produce real clinical competence, and how would you know? That is where the engineering, the pedagogy and the measurement have to meet.",
       "A first empirical answer came from a completed VR pilot study with Aalborg University and UCN, funded by Erhvervsfyrtårn Life Science and co-financed by the European Union, with a paper in preparation. Building on that work, an industrial PhD is in preparation.",
       "In autumn 2026 I also founded a personal investment holding company, Cetus Maris ApS — Latin for roughly \"the sea's whale,\" or more literally \"the Cetus of the sea,\" maris being the genitive singular of mare (\"sea\"). Cetus was the sea monster of classical mythology before the name came to denote whales generally, and the constellation of the same name."
@@ -133,7 +133,7 @@
           "start": "2026",
           "end": null,
           "role": "CEO, Co-Founder",
-          "org": "Nordic Emergency ApS",
+          "org": "Nordic Emergency Solutions ApS",
           "note": "VR-based emergency response and CPR training, organised across Solutions, Academy and Labs divisions. Co-founded to bring immersive simulation to life-saving skills education for institutions and organisations alike."
         },
         {
@@ -308,7 +308,7 @@
         "track": "health-data-security",
         "status": "Ongoing platform practice",
         "title": "Security and data protection in educational health platforms",
-        "body": "Security has run through my whole career, from co-authoring the national IT security guidance for Danish hospitals and sitting on the DS 484 standards committee, to being responsible for the handling of health data in CoFlow's platforms today. My position is that security is a foundational discipline in software education, not a supplementary module.",
+        "body": "Security has run through my whole career, from co-authoring the national IT security guidance for Danish hospitals and sitting on the DS 484 standards committee, to being responsible for the handling of health data in the platforms I build today. My position is that security is a foundational discipline in software education, not a supplementary module.",
         "keywords": [
           "health data",
           "DS 484",
@@ -356,7 +356,7 @@
   "contact": {
     "email": "thomas@herbertkokholm.dk",
     "phone": "+45 31 77 17 70",
-    "org": "Nordic Emergency ApS",
+    "org": "Nordic Emergency Solutions ApS",
     "city": "Horsens, Denmark",
     "note": "Open to research collaboration, external examiner work, speaking, and conversations about simulation-based education."
   }

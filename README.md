@@ -12,15 +12,19 @@ the renderer app live in `assets/`.
 ├── .nojekyll             # tells GitHub Pages to serve files as-is
 ├── CNAME                 # custom domain: herbertkokholm.dk
 ├── discord/index.html    # meta-refresh redirect: /discord → Discord invite
+├── status/index.html     # system status page (see "System status")
+├── worker/               # status worker (Cloudflare): checks the services, serves status.json
 ├── data/
 │   ├── site.json         # hand-written. Never touched by tooling.
 │   ├── publications.json # generated from Zotero. Never edited by hand.
 │   ├── projects.json     # hand-written.
 │   ├── funding.json      # generated from ORCID. Never edited by hand.
-│   └── books.json        # hand-written.
+│   ├── books.json        # hand-written.
+│   └── status.json       # hand-written. Services on the status page and the URLs they're checked on.
 └── assets/
     ├── css/style.css      # all styling.
     ├── js/app.js          # the renderer app.
+    ├── js/status.js       # the status page.
     └── images/            # portrait.png, book covers and og.png (1200×630)
 ```
 
@@ -57,6 +61,31 @@ is no statistics file to keep in sync.
 
 The site currently has no separate data contract; `index.html` is the renderer and
 `data/site.json` is the content source of truth.
+
+## System status
+
+`/status/` shows whether moorsign and Cite Caddy are up, with 90 days of history and the latest
+incidents. It is modelled on the status page at nordicemergency.dk/status/ and uses the same worker logic.
+The services, their names and the URLs they are checked on are in `data/status.json`.
+
+The checks run in a Cloudflare Worker, `worker/` (`hk-status`, on the same Cloudflare account as
+moorsign.com and nordicemergency.dk), on a cron trigger every 5 minutes. A probe passes on a 2xx answer
+within 10 s, and a failed probe is retried once. A service is ok when all its probes pass, down when
+none does, and degraded otherwise or when slower than 5 s. A worse state is shown only when two checks in
+a row agree; a recovery shows at once. The result is kept in the Worker's KV namespace and served at
+`https://hk-status.nordicemergency.workers.dev/status.json`. herbertkokholm.dk's DNS is at one.com, not
+Cloudflare, so the worker can't have a custom domain under it yet. `assets/js/status.js` fetches the
+data and refreshes every minute. If the data is more than 30 minutes old, the page says so instead
+of showing green.
+
+The Worker imports `data/status.json`, so a change to the services needs a deploy as well as a push:
+
+```bash
+cd worker
+CLOUDFLARE_API_TOKEN=$(cat ~/.config/cloudflare-token) npx wrangler deploy
+```
+
+Logs: `npx wrangler tail` from `worker/`, or Workers & Pages → hk-status → Logs in the Cloudflare dashboard.
 
 ## Running locally
 

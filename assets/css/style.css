@@ -170,3 +170,51 @@ img{max-width:100%;display:block}
 .foot{border-top:1px solid var(--rule);padding-block:2.5rem;font:400 .75rem/1.6 var(--mono);color:var(--muted)}
 .state{padding-block:4rem;font:400 .875rem/1.6 var(--mono);color:var(--muted)}
 [hidden]{display:none!important}
+
+/* status page (/status/): a banner, a row per service with 90 days of bars, recent incidents */
+:root,:root[data-theme="light"]{--ok:#2f8f4e;--warn:#c98a12;--down:#c4372d}
+:root[data-theme="dark"]{--ok:#4cb26b;--warn:#e0a63a;--down:#e5584d}
+.status{max-width:760px;padding-block:clamp(3rem,8vw,5rem) var(--gap)}
+.status__title{font-size:clamp(2rem,5vw,3rem);margin-bottom:0}
+.status-banner{display:flex;align-items:center;gap:1rem;padding:1.1rem 1.25rem;margin:2.5rem 0 1.5rem;border:1px solid var(--ink)}
+.status-banner p{margin:0}
+.status-banner-title{font:500 1.2rem/1.3 var(--display)}
+.status-banner-meta{font:400 .75rem/1.6 var(--mono);color:var(--muted);margin-top:.2rem!important}
+.status-banner-icon{flex:none;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--rule) no-repeat center/1.2rem}
+.status-banner-ok .status-banner-icon{background-color:var(--ok);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")}
+.status-banner-degraded .status-banner-icon,.status-banner-down .status-banner-icon{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cline x1='12' y1='6' x2='12' y2='13'/%3E%3Cline x1='12' y1='18' x2='12' y2='18.01'/%3E%3C/svg%3E")}
+.status-banner-degraded .status-banner-icon{background-color:var(--warn)}
+.status-banner-down .status-banner-icon{background-color:var(--down)}
+.status-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.status-row{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:.75rem;row-gap:.6rem;padding:1.2rem 0;border-bottom:1px solid var(--rule)}
+.status-name{font-weight:600}
+.status-name a{text-decoration:none}
+.status-name a:hover{text-decoration:underline;text-underline-offset:3px}
+.status-desc{display:block;font-weight:400;color:var(--muted);font-size:.875rem}
+.status-label{font:400 .75rem/1 var(--mono);color:var(--muted)}
+.status-row[data-status="degraded"] .status-label{color:var(--warn)}
+.status-row[data-status="down"] .status-label{color:var(--down)}
+.status-dot{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;background:var(--rule);flex:none}
+.status-dot.status-ok{background:var(--ok)}
+.status-dot.status-degraded{background:var(--warn)}
+.status-dot.status-down{background:var(--down)}
+.status-bars{grid-column:1/-1;display:flex;gap:2px;height:1.75rem}
+.status-bar{flex:1;min-width:0;background:var(--wash)}
+.status-bar.status-ok{background:var(--ok)}
+.status-bar.status-degraded{background:var(--warn)}
+.status-bar.status-down{background:var(--down)}
+.status-scale{grid-column:1/-1;display:flex;justify-content:space-between;gap:.5rem;font:400 .6875rem/1 var(--mono);color:var(--muted)}
+.status-legend{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;margin-top:1rem;font:400 .75rem/1 var(--mono);color:var(--muted)}
+.status-legend-item{display:inline-flex;align-items:center;gap:.4rem}
+.status-legend .status-dot{width:.6rem;height:.6rem}
+.status-subheading{font:500 1.4rem/1.2 var(--display);margin:3.5rem 0 1rem}
+.status-incidents{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.status-incident{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:.6rem;padding:.75rem 0;border-bottom:1px solid var(--rule)}
+.status-incident-time{grid-column:2;font:400 .75rem/1.4 var(--mono);color:var(--muted)}
+.status-incident-empty{padding:.75rem 0;color:var(--muted)}
+.status-contact{margin-top:3rem;color:var(--muted);font-size:.95rem}
+@media(max-width:640px){
+  /* 30 days on a phone */
+  .status-bar:nth-child(-n+60){display:none}
+  .status-scale span:first-child{visibility:hidden}
+}

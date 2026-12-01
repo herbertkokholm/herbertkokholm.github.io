@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>System status – Thomas Herbert Kokholm</title>
+<meta name="description" content="Live status and 90-day history for moorsign and Cite Caddy.">
+<link rel="canonical" href="https://herbertkokholm.dk/status/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Thomas Herbert Kokholm">
+<meta property="og:title" content="System status">
+<meta property="og:description" content="Live status and 90-day history for moorsign and Cite Caddy.">
+<meta property="og:url" content="https://herbertkokholm.dk/status/">
+<meta property="og:image" content="https://herbertkokholm.dk/assets/images/og.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=Space+Grotesk:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+
+<link rel="stylesheet" href="/assets/css/style.css">
+
+<script>
+/* Theme bootstrap, as on the front page. Must run before first paint to avoid a flash. */
+(function(){
+  try {
+    var saved = localStorage.getItem("thk-theme");
+    var t = saved || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t);
+  } catch (e) { document.documentElement.setAttribute("data-theme","light"); }
+})();
+</script>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="topbar__name" href="/"><img class="topbar__logo" src="/assets/images/logo.png" alt="Thomas Herbert Kokholm"></a>
+    <nav aria-label="Sections"><ul class="navlist"><li><a href="/">Home</a></li><li><a href="/status/" aria-current="true">Status</a></li></ul></nav>
+    <button class="themetog" id="themetog" type="button" aria-label="Toggle colour theme"></button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap status">
+    <p class="eyebrow">Status</p>
+    <h1 class="section__title status__title">System status</h1>
+    <p class="section__intro">Live status of the services I run, checked from outside every five minutes.</p>
+
+    <div class="status-banner status-banner-unknown" id="status-banner" role="status" aria-live="polite">
+      <span class="status-banner-icon" aria-hidden="true"></span>
+      <div>
+        <p class="status-banner-title" id="status-banner-title">Loading status …</p>
+        <p class="status-banner-meta" id="status-banner-meta"></p>
+      </div>
+    </div>
+    <noscript><p class="state">This page needs JavaScript to fetch the current status.</p></noscript>
+
+    <ul class="status-list" id="status-list"></ul>
+    <div class="status-legend">
+      <span class="status-legend-item"><span class="status-dot status-ok"></span>Operational</span>
+      <span class="status-legend-item"><span class="status-dot status-degraded"></span>Degraded</span>
+      <span class="status-legend-item"><span class="status-dot status-down"></span>Outage</span>
+    </div>
+
+    <h2 class="status-subheading">Recent incidents</h2>
+    <ul class="status-incidents" id="status-incidents"><li class="status-incident-empty">Loading status …</li></ul>
+
+    <p class="status-contact">Seeing a problem that isn't listed here? Write to <a href="mailto:thomas@herbertkokholm.dk">thomas@herbertkokholm.dk</a>.</p>
+  </div>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Thomas Herbert Kokholm · Horsens</span></div></footer>
+
+<script src="/assets/js/status.js"></script>
+</body>
+</html>

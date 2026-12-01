@@ -1,0 +1,8 @@
+{
+  "data_url": "https://hk-status.nordicemergency.workers.dev/status.json",
+  "interval_minutes": 5,
+  "services": [
+    { "id": "moorsign", "name": "moorsign", "description": "Electronic signatures", "url": "https://moorsign.com/", "probes": ["https://moorsign.com/health", "https://moorsign.com/"] },
+    { "id": "citecaddy", "name": "Cite Caddy", "description": "Remote MCP server for Zotero", "url": "https://herbertkokholm.dk/cite-caddy/", "probes": ["https://citecaddy.herbertkokholm.dk/healthz"] }
+  ]
+}

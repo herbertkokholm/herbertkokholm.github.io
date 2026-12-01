@@ -1,0 +1,14 @@
+// Status worker for herbertkokholm.dk/status/ — see the README's "System status" section.
+// Deploy from this folder: CLOUDFLARE_API_TOKEN=... npx wrangler deploy
+{
+  "name": "hk-status",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "account_id": "025b14a9c0adf3d21c2923480772b238",
+  // herbertkokholm.dk's DNS is at one.com, not Cloudflare, so the worker answers on workers.dev.
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "kv_namespaces": [{ "binding": "STATUS", "id": "5f593233d49a4b309e13da82779ddb80" }],
+  "observability": { "enabled": true }
+}

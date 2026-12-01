@@ -77,8 +77,7 @@ a row agree; a recovery shows at once. The result is kept in the Worker's KV nam
 Cloudflare: `status-api` is a CNAME there to `status-origin.moorsign.com` (a proxied `AAAA 100::` record),
 and a custom hostname (Cloudflare for SaaS, HTTP validation) on the moorsign.com zone, with the Worker
 route `status-api.herbertkokholm.dk/*` on that zone set in the dashboard. The route isn't in
-`wrangler.jsonc`, since the API token has no rights on moorsign.com's routes. workers.dev
-(`hk-status.nordicemergency.workers.dev`) stays on as a fallback. `assets/js/status.js` fetches the
+`wrangler.jsonc`, since the API token has no rights on moorsign.com's routes. workers.dev is off. `assets/js/status.js` fetches the
 data and refreshes every minute. If the data is more than 30 minutes old, the page says so instead
 of showing green.
 

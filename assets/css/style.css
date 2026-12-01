@@ -42,7 +42,7 @@ img{max-width:100%;display:block}
 .hero__grid{display:grid;grid-template-columns:1fr;gap:2.5rem;align-items:start}
 @media(min-width:820px){.hero__grid{grid-template-columns:minmax(0,1fr) 15rem;gap:4rem}}
 .hero__name{font:500 clamp(2.4rem,6vw,3.9rem)/1.04 var(--display);letter-spacing:-.015em;margin:.4rem 0 0}
-.hero__headline{font-size:1.2rem;color:var(--ink);margin:1rem 0 0;max-width:34ch}
+.hero__headline{font-size:1.2rem;color:var(--ink);margin:1rem 0 0;max-width:48ch}
 .hero__tagline{color:var(--muted);margin:.85rem 0 0;max-width:52ch}
 .hero__meta{font:400 .8125rem/1 var(--mono);color:var(--muted);margin-top:1.4rem}
 .hero__portrait{border-radius:50%;filter:var(--portrait);width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 20%}

@@ -218,3 +218,8 @@ img{max-width:100%;display:block}
   .status-bar:nth-child(-n+60){display:none}
   .status-scale span:first-child{visibility:hidden}
 }
+/* footer: a status dot before Status (status-dot.js colours it) */
+.foot a{color:inherit}
+.foot-status{display:inline-flex;align-items:center;gap:.4rem;text-decoration:none}
+.foot-status:hover{color:var(--ink)}
+.foot-status .status-dot{width:.5rem;height:.5rem}

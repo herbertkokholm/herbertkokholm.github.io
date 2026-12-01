@@ -25,6 +25,7 @@ the renderer app live in `assets/`.
     ├── css/style.css      # all styling.
     ├── js/app.js          # the renderer app.
     ├── js/status.js       # the status page.
+    ├── js/status-dot.js   # the status dot before Status in the footer, on every page.
     └── images/            # portrait.png, book covers and og.png (1200×630)
 ```
 

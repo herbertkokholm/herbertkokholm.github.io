@@ -41,6 +41,29 @@
     ]
   },
   {
+    "id": "moorsign",
+    "name": "Moorsign",
+    "tracks": [],
+    "status": "Online",
+    "statusGroup": "active",
+    "year": "2026",
+    "summary": "Contracts signed with a code by mail: send a PDF, each signer opens their own link and signs with a code mailed to them.",
+    "body": "A simple electronic signature (eIDAS) service by Cetus Maris ApS. Senders upload a PDF and choose the signers; each opens a personal link, reads the document and signs with an eight-digit code sent to their email. When everyone has signed, the PDF gets a signing page with each signer, the contract id and the original's SHA-256, and anyone can check a document at /verify. One agreement for several signers, or the same document to many who each sign their own copy, with optional encrypted supplementary details such as CPR or bank account that are deleted after a set number of days. Built on ASP.NET Core and PostgreSQL, running on its own AWS instance.",
+    "image": null,
+    "links": [
+      {
+        "id": "moorsign-site",
+        "label": "Website",
+        "href": "https://moorsign.com/"
+      },
+      {
+        "id": "moorsign-status",
+        "label": "Status",
+        "href": "https://herbertkokholm.dk/status/"
+      }
+    ]
+  },
+  {
     "id": "cite-caddy",
     "name": "Cite Caddy",
     "tracks": [],

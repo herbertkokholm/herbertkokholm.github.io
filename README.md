@@ -64,7 +64,7 @@ The site currently has no separate data contract; `index.html` is the renderer a
 
 ## System status
 
-`/status/` shows whether moorsign and Cite Caddy are up, with 90 days of history and the latest
+`/status/` shows whether Moorsign, Cite Caddy and this site are up, with 90 days of history and the latest
 incidents. It is modelled on the status page at nordicemergency.dk/status/ and uses the same worker logic.
 The services, their names and the URLs they are checked on are in `data/status.json`.
 

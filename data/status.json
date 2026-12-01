@@ -2,7 +2,33 @@
   "data_url": "https://status-api.herbertkokholm.dk/status.json",
   "interval_minutes": 5,
   "services": [
-    { "id": "moorsign", "name": "moorsign", "description": "Electronic signatures", "url": "https://moorsign.com/", "probes": ["https://moorsign.com/health", "https://moorsign.com/"] },
-    { "id": "citecaddy", "name": "Cite Caddy", "description": "Remote MCP server for Zotero", "url": "https://herbertkokholm.dk/cite-caddy/", "probes": ["https://citecaddy.herbertkokholm.dk/healthz"] }
+    {
+      "id": "moorsign",
+      "name": "Moorsign",
+      "description": "Electronic signatures",
+      "url": "https://moorsign.com/",
+      "probes": [
+        "https://moorsign.com/health",
+        "https://moorsign.com/"
+      ]
+    },
+    {
+      "id": "citecaddy",
+      "name": "Cite Caddy",
+      "description": "Remote MCP server for Zotero",
+      "url": "https://herbertkokholm.dk/cite-caddy/",
+      "probes": [
+        "https://citecaddy.herbertkokholm.dk/healthz"
+      ]
+    },
+    {
+      "id": "site",
+      "name": "herbertkokholm.dk",
+      "description": "This website",
+      "url": "https://herbertkokholm.dk/",
+      "probes": [
+        "https://herbertkokholm.dk/"
+      ]
+    }
   ]
 }

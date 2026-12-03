@@ -74,7 +74,8 @@ moorsign.com and nordicemergency.dk), on a cron trigger every 5 minutes. A probe
 within 10 s, and a failed probe is retried once. A service is ok when all its probes pass, down when
 none does, and degraded otherwise or when slower than 5 s. A worse state is shown only when two checks in
 a row agree; a recovery shows at once. The result is kept in the Worker's KV namespace and served at
-`https://status-api.herbertkokholm.dk/status.json`. herbertkokholm.dk's DNS is at one.com, not
+`https://status-api.herbertkokholm.dk/status.json`. KV is written only when something changes and once an
+hour as a heartbeat, not on every check: the free plan allows 1,000 writes a day for the whole account. herbertkokholm.dk's DNS is at one.com, not
 Cloudflare: `status-api` is a CNAME there to `status-origin.moorsign.com` (a proxied `AAAA 100::` record),
 and a custom hostname (Cloudflare for SaaS, HTTP validation) on the moorsign.com zone, with the Worker
 route `status-api.herbertkokholm.dk/*` on that zone set in the dashboard. The route isn't in

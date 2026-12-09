@@ -15,7 +15,7 @@
     stale: "Status hasn't been updated since {time}",
     checked: "Last checked {time}",
     uptime: "{pct} % uptime",
-    no_incidents: "No incidents in the last 90 days.",
+    no_incidents: "No incidents in the last 14 days.",
     ongoing: "ongoing",
   };
   var LOCALE = "en-GB";
